@@ -16,6 +16,7 @@
     "konyogony.dev"
     "wayclip.com"
     "wanivy.com"
+    "tvrz.dev"
   ];
 
   variant = type: value: {"@type" = type;} // value;
@@ -189,6 +190,10 @@ in {
 
         SpamSettings = {
           scoreReject = 15;
+        };
+
+        SpamPyzor = {
+          enable = true;
         };
       };
 
@@ -419,6 +424,12 @@ in {
 
     "stalwart.domains.wanivy-com" = {
       file = secrets/domains/wanivy-com.age;
+      owner = "stalwart";
+      group = "stalwart";
+    };
+
+    "stalwart.domains.tvrz-dev" = {
+      file = secrets/domains/tvrz-dev.age;
       owner = "stalwart";
       group = "stalwart";
     };
