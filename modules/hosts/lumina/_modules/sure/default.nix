@@ -1,6 +1,7 @@
 {
   inputs,
   config,
+  pkgs,
   ...
 }: {
   imports = [(inputs.nixpkgs-sure + "/nixos/modules/services/web-apps/sure.nix")];
@@ -13,6 +14,7 @@
 
   services.sure = {
     enable = true;
+    package = pkgs.callPackage (inputs.self.outPath + "/packages/sure") {};
     localDomain = "finance.proxied.host";
     configureNginx = false;
     forceSSL = true;
