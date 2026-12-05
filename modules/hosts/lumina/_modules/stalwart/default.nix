@@ -19,6 +19,9 @@
   ];
 
   variant = type: value: {"@type" = type;} // value;
+  listener = name: protocol: bind: implicitTls: {
+    inherit name protocol bind implicitTls;
+  };
 in {
   # TODO: remove once merged wtv this mess is
   disabledModules = ["services/mail/stalwart.nix"];
@@ -84,7 +87,7 @@ in {
 
   services.stalwart = {
     enable = true;
-    package = pkgs.stalwart_0_16;
+    package = pkgs.stalwart_1;
     stateVersion = "26.11";
 
     url = "https://mail.proxied.host";
@@ -113,7 +116,7 @@ in {
 
     provision = {
       enable = true;
-      url = "http://127.0.0.1:8025";
+      urls = ["http://127.0.0.1:8025"];
 
       singletons = {
         SystemSettings = {
@@ -129,7 +132,8 @@ in {
         Http = {
           enableHsts = true;
           usePermissiveCors = true;
-          useXForwarded = true;
+          clientIpSource = "xForwardedFor";
+          forwardedHops = 1;
         };
 
         DnsResolver = variant "Custom" {
@@ -271,68 +275,15 @@ in {
           reconcile = true;
           match = ["name"];
           objects = {
-            smtp = {
-              name = "smtp";
-              protocol = "smtp";
-              bind = ["[::]:25"];
-              tlsImplicit = false;
-            };
-
-            submissions = {
-              name = "submissions";
-              protocol = "smtp";
-              bind = ["[::]:465"];
-              tlsImplicit = true;
-            };
-
-            submission = {
-              name = "submission";
-              protocol = "smtp";
-              bind = ["[::]:587"];
-              tlsImplicit = false;
-            };
-
-            imaps = {
-              name = "imaps";
-              protocol = "imap";
-              bind = ["[::]:993"];
-              tlsImplicit = true;
-            };
-
-            imap = {
-              name = "imap";
-              protocol = "imap";
-              bind = ["[::]:143"];
-              tlsImplicit = false;
-            };
-
-            pop3s = {
-              name = "pop3s";
-              protocol = "pop3";
-              bind = ["[::]:995"];
-              tlsImplicit = true;
-            };
-
-            pop3 = {
-              name = "pop3";
-              protocol = "pop3";
-              bind = ["[::]:110"];
-              tlsImplicit = false;
-            };
-
-            sieve = {
-              name = "sieve";
-              protocol = "manageSieve";
-              bind = ["[::]:4190"];
-              tlsImplicit = false;
-            };
-
-            http = {
-              name = "http";
-              protocol = "http";
-              bind = ["127.0.0.1:8025"];
-              tlsImplicit = false;
-            };
+            smtp = listener "smtp" "smtp" ["[::]:25"] false;
+            submissions = listener "submissions" "smtp" ["[::]:465"] true;
+            submission = listener "submission" "smtp" ["[::]:587"] false;
+            imaps = listener "imaps" "imap" ["[::]:993"] true;
+            imap = listener "imap" "imap" ["[::]:143"] false;
+            pop3s = listener "pop3s" "pop3" ["[::]:995"] true;
+            pop3 = listener "pop3" "pop3" ["[::]:110"] false;
+            sieve = listener "sieve" "manageSieve" ["[::]:4190"] false;
+            http = listener "http" "http" ["127.0.0.1:8025"] false;
           };
         };
 
@@ -343,7 +294,7 @@ in {
               name = "domain-${lib.replaceStrings ["."] ["-"] domain}";
               value = {
                 name = domain;
-                isEnabled = true;
+                enable = true;
                 catchAllAddress = null;
                 reportAddressUri = "mailto:postmaster@proxied.host";
                 subAddressing = variant "Enabled" {};
