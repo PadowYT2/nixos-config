@@ -199,7 +199,6 @@
               ayugram-desktop
               cinny-desktop
               showtime
-              (callPackage (inputs.self.outPath + "/packages/davinci-resolve-studio") {})
               gradia
               libreoffice
               hunspell

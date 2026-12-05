@@ -48,9 +48,13 @@
         };
         betterGifAltText.enable = true;
         betterInvites.enable = true;
+        betterPollDetails.enable = true;
         betterRoleContext.enable = true;
+        betterSearch.enable = true;
         betterSessions.enable = true;
         betterSettings.enable = true;
+        betterTimeMention.enable = true;
+        betterYouTubeEmbeds.enable = true;
         biggerStreamPreview.enable = true;
         blurNsfw.enable = true;
         callTimer = {
@@ -87,7 +91,6 @@
         favoriteEmojiFirst.enable = true;
         findReply.enable = true;
         fixSpotifyEmbeds.enable = true;
-        fixYoutubeEmbeds.enable = true;
         forceOwnerCrown.enable = true;
         friendInvites.enable = true;
         gifPaste.enable = true;
@@ -151,7 +154,7 @@
             quest-ban-warning-2026-08-26 = true;
           };
           newQuestAlertSound = null;
-          questButtonBadgeCount = 14;
+          questButtonBadgeCount = 16;
           questButtonDisplay = "never";
           questCompletedAlertSound = null;
         };
@@ -161,6 +164,9 @@
         reactionTimestamps.enable = true;
         revealAllSpoilers.enable = true;
         searchFix.enable = true;
+        settings = {
+          settingsLocation = "bottom";
+        };
         showHiddenThings.enable = true;
         spotifyCrack.enable = true;
         spotifyShareCommands.enable = true;
@@ -195,7 +201,6 @@
           multiplier = 5.0;
         };
         whosWatching.enable = true;
-        youtubeAdblock.enable = true;
       };
       uiElements = {
         chatBarButtons = {

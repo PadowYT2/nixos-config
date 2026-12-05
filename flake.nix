@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-master.url = "github:nixos/nixpkgs/master"; # TODO: nixos/nixpkgs#576853
     nixpkgs-stalwart.url = "github:0x57e11a/nixpkgs/master"; # TODO: nixos/nixpkgs#552103
     nixpkgs-sure.url = "github:pjrm/nixpkgs/nixossure"; # TODO: nixos/nixpkgs#532586
 
@@ -22,10 +21,11 @@
 
     ragenix = {
       url = "github:yaxitech/ragenix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     arion = {
-      url = "github:AnthonyDickson/arion"; # TODO: hercules-ci/arion#290
+      url = "github:hercules-ci/arion";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

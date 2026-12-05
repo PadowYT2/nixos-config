@@ -5,12 +5,12 @@
   nodejs_24,
   makeWrapper,
 }: let
-  version = "8.0.0";
+  version = "8.0.1";
   src = fetchFromGitHub {
     owner = "remnawave";
     repo = "subscription-page";
     tag = version;
-    hash = "sha256-XSB52aZqfKmdJm+Agixim/gtl7mWMOUmcsh13phpKlA=";
+    hash = "sha256-uNYf/a4wqr/LlmUdO+WOowyqjPXWZyq9fgKBxqRwS2c=";
   };
 
   frontend = buildNpmPackage {
@@ -22,7 +22,7 @@
     nodejs = nodejs_24;
 
     npmBuildScript = "start:build";
-    npmDepsHash = "sha256-62wtbgNY1kHs3Gvrzmf9ezdDFASVDhZSoR7x5ZWclG4=";
+    npmDepsHash = "sha256-DWJ5zcwAl/Pw+bWn5vAi1vzh/ZFBN4KiDC5PlhDR+8A=";
 
     installPhase = ''
       runHook preInstall
@@ -40,7 +40,7 @@ in
 
     nodejs = nodejs_24;
 
-    npmDepsHash = "sha256-aThXsYMeYlwNC65C0QDmeuVEs4uNyo4tFScY6KABESo=";
+    npmDepsHash = "sha256-H6vnNMXQxu4+6C0pTgONLoeNI2FCHux1lE69Rifx5Dw=";
 
     nativeBuildInputs = [makeWrapper];
 

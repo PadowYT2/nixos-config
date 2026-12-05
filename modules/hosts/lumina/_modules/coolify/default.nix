@@ -11,11 +11,17 @@
 
     virtualHosts = {
       "deploy.proxied.host".extraConfig = ''
-        reverse_proxy http://127.0.0.1:7345
-      '';
+        handle /app/* {
+          reverse_proxy http://127.0.0.1:6001
+        }
 
-      "realtime.deploy.proxied.host".extraConfig = ''
-        reverse_proxy http://127.0.0.1:6001
+        handle /terminal/ws* {
+          reverse_proxy http://127.0.0.1:6002
+        }
+
+        handle {
+          reverse_proxy http://127.0.0.1:7345
+        }
       '';
 
       "*.deploy.proxied.host".extraConfig = ''
@@ -88,7 +94,7 @@
     services = {
       coolify.service = {
         user = "9999:9999";
-        image = "ghcr.io/coollabsio/coolify:4.4.7";
+        image = "ghcr.io/coollabsio/coolify:4.7.10";
         restart = "unless-stopped";
 
         environment = {
@@ -109,11 +115,11 @@
           REDIS_PORT = "0";
           QUEUE_CONNECTION = "redis";
 
-          PUSHER_HOST = "realtime.deploy.proxied.host";
+          PUSHER_HOST = "deploy.proxied.host";
           PUSHER_PORT = "443";
           PUSHER_SCHEME = "https";
-          PUSHER_BACKEND_HOST = "coolify-realtime";
           PUSHER_BACKEND_PORT = "6001";
+          TERMINAL_PORT = "443";
 
           PHP_MEMORY_LIMIT = "512M";
           HORIZON_BALANCE = "auto";
@@ -141,31 +147,12 @@
           "/var/run/docker.sock:/var/run/docker.sock"
         ];
 
-        ports = ["127.0.0.1:7345:8080"];
-        extra_hosts = ["host-gateway:host-gateway" "host.docker.internal:host-gateway"];
-
-        depends_on = ["coolify-realtime"];
-      };
-
-      coolify-realtime.service = {
-        image = "ghcr.io/coollabsio/coolify-realtime:1.0.20";
-        restart = "unless-stopped";
-
-        environment = {
-          APP_NAME = "Coolify";
-          SOKETI_DEBUG = "false";
-          REDIS_HOST = "/run/redis/redis.sock";
-          REDIS_PORT = "0";
-        };
-
-        env_file = [config.age.secrets."coolify.environment".path];
-
-        volumes = [
-          "/var/lib/coolify/ssh:/var/www/html/storage/app/ssh"
-          "${config.services.redis.servers.coolify.unixSocket}:/run/redis/redis.sock"
+        ports = [
+          "127.0.0.1:7345:8080"
+          "127.0.0.1:6001:6001"
+          "127.0.0.1:6002:6002"
         ];
-
-        ports = ["127.0.0.1:6001:6001"];
+        extra_hosts = ["host.docker.internal:host-gateway"];
       };
     };
   };

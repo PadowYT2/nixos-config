@@ -7,14 +7,14 @@
   libcxx,
   autoPatchelfHook,
 }:
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "davinci-linux-aac-codec";
-  version = "unstable-2026-08-13";
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "Toxblh";
     repo = "davinci-linux-aac-codec";
-    rev = "f985bb348b8127534225e7806526112a1de472c6";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-NVNxmUFNwZ3hzlyi3QVENXhfPICAAP3M4s6QEgWsP/g=";
   };
 
@@ -39,4 +39,4 @@ stdenv.mkDerivation {
     chmod -R 755 $out/IOPlugins
     chmod +x $out/IOPlugins/$BUNDLE_DIR/$PLUGIN_NAME
   '';
-}
+})

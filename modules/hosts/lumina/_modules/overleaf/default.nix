@@ -58,7 +58,7 @@
       };
 
       overleaf.service = {
-        image = "rigon/sharelatex-full:6.3.0-shell-escape";
+        image = "rigon/sharelatex-full:6.3.4-shell-escape";
         restart = "unless-stopped";
 
         environment = {

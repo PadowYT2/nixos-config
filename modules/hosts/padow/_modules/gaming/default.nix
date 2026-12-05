@@ -50,7 +50,9 @@
       enable = true;
       package = pkgs.millennium-steam;
       extraPackages = with pkgs; [gamemode];
-      extraCompatPackages = with pkgs; [(callPackage (inputs.self.outPath + "/packages/proton-ge-bin") {steamDisplayName = "Proton-GE 10-21";})];
+      extraCompatPackages = with pkgs; [
+        (proton-ge-bin.overrideAttrs (_: prevAttrs: {steamDisplayName = prevAttrs.version;}))
+      ];
     };
   };
 

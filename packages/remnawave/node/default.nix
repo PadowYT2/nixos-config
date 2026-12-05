@@ -11,18 +11,18 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "remnawave-node";
-  version = "3.4.2";
+  version = "3.4.6";
 
   src = fetchFromGitHub {
     owner = "remnawave";
     repo = "node";
     tag = finalAttrs.version;
-    hash = "sha256-9+LXA0JmMUN43s+0GgS8DgQ49j/VJdaOGgjeARPGdlc=";
+    hash = "sha256-ywtkfaxFEZC6pFnhn8T7HxOWJSRG4PcSJusN5DwA/l8=";
   };
 
   nodejs = nodejs_24;
 
-  npmDepsHash = "sha256-iK9BnqDZv8ZzaWo1xf+ubBnkskAvvFu2fYtb4i3Fcg4=";
+  npmDepsHash = "sha256-Y1bbJlaaUJcg6QwPTZMBC6PqN9lGFb5pv894YoQbn+0=";
 
   nativeBuildInputs = [makeWrapper];
 

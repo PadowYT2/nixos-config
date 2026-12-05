@@ -6,13 +6,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ffmpeg-encoder-plugin";
-  version = "1.4.0";
+  version = "1.5.1";
 
   src = fetchFromGitHub {
     owner = "EdvinNilsson";
     repo = "ffmpeg_encoder_plugin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-q37cA1GR2+qPzrJVrAN9uOqEmQ6ehPrmZWt+v4W94OE=";
+    hash = "sha256-ydIDdXargch69rUL6gLLxwPOysAtW7bsyCFyvL8Qvak=";
   };
 
   nativeBuildInputs = [cmake ffmpeg];
