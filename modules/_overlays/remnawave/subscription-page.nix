@@ -20,7 +20,7 @@
         ''
       }
 
-      exec ${cfg.package}/bin/remnawave-subscription-page
+      exec ${lib.getExe cfg.package}
     '';
   };
 in {

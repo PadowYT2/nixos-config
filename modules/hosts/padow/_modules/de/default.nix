@@ -139,7 +139,7 @@
               };
               "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
                 binding = "Print";
-                command = "${pkgs.gradia}/bin/gradia --screenshot=INTERACTIVE";
+                command = "${lib.getExe pkgs.gradia} --screenshot=INTERACTIVE";
                 name = "Screenshot";
               };
               "org/gnome/mutter/wayland/keybindings".restore-shortcuts = mkEmptyArray type.string;

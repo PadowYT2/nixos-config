@@ -53,7 +53,7 @@
         ''
       }
 
-      exec ${cfg.package}/bin/remnawave-node
+      exec ${lib.getExe cfg.package}
     '';
   };
 in {
@@ -156,7 +156,7 @@ in {
         User = cfg.user;
         Group = cfg.group;
         Type = "simple";
-        ExecStart = "${pkgs.s6}/bin/s6-supervise /run/remnawave-node/xray-service";
+        ExecStart = "${lib.getExe' pkgs.s6 "s6-supervise"} /run/remnawave-node/xray-service";
         Restart = "always";
         AmbientCapabilities = ["CAP_NET_BIND_SERVICE" "CAP_NET_ADMIN"];
       };

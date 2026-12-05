@@ -1,4 +1,5 @@
 {
+  lib,
   fetchFromGitHub,
   python312Packages,
   SDL2,
@@ -18,7 +19,7 @@ python312Packages.buildPythonApplication (finalAttrs: {
 
   pyproject = true;
   build-system = [python312Packages.setuptools];
-  nativeBuildInputs = [pkgsCross.mingwW64.buildPackages.gcc];
+  nativeBuildInputs = [pkgsCross.mingw-msvcrt-x86_64.buildPackages.gcc];
   buildInputs = [SDL2 steamcmd];
   propagatedBuildInputs = with python312Packages; [vdf];
 
@@ -28,7 +29,7 @@ python312Packages.buildPythonApplication (finalAttrs: {
 
     substituteInPlace truckersmp_cli/steamcmd.py --replace \
       'steamcmd_path = os.path.join(Dir.steamcmddir, "steamcmd.sh")' \
-      'steamcmd_path = "${steamcmd}/bin/steamcmd"'
+      'steamcmd_path = "${lib.getExe steamcmd}"'
 
     substituteInPlace truckersmp_cli/utils.py --replace \
       '"""Download files."""' 'print(files_to_download)'
@@ -37,7 +38,7 @@ python312Packages.buildPythonApplication (finalAttrs: {
       '[(newpath, dest, md5), ]' \
       '[(newpath, dest["abspath"], md5), ]'
 
-    ${pkgsCross.mingwW64.buildPackages.gcc}/bin/x86_64-w64-mingw32-gcc truckersmp-cli.c -o truckersmp_cli/truckersmp-cli.exe
+    ${lib.getExe' pkgsCross.mingw-msvcrt-x86_64.buildPackages.gcc "x86_64-w64-mingw32-gcc"} truckersmp-cli.c -o truckersmp_cli/truckersmp-cli.exe
   '';
 
   meta.mainProgram = "truckersmp-cli";

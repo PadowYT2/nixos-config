@@ -28,12 +28,12 @@ buildNpmPackage (finalAttrs: {
 
   postPatch = ''
     substituteInPlace src/modules/xray-core/xray.service.ts \
-      --replace-fail "this.xrayPath = '/usr/local/bin/rw-core';" "this.xrayPath = '${xray}/bin/xray';"
+      --replace-fail "this.xrayPath = '/usr/local/bin/rw-core';" "this.xrayPath = '${lib.getExe xray}';"
 
     substituteInPlace src/modules/xray-core/xray-process.service.ts \
-      --replace-fail "S6_SVC = '/command/s6-svc';" "S6_SVC = '${s6}/bin/s6-svc';" \
-      --replace-fail "S6_SVSTAT = '/command/s6-svstat';" "S6_SVSTAT = '${s6}/bin/s6-svstat';" \
-      --replace-fail "CORE_LINK = '/usr/local/bin/rw-core';" "CORE_LINK = '${xray}/bin/xray';"
+      --replace-fail "S6_SVC = '/command/s6-svc';" "S6_SVC = '${lib.getExe' s6 "s6-svc"}';" \
+      --replace-fail "S6_SVSTAT = '/command/s6-svstat';" "S6_SVSTAT = '${lib.getExe' s6 "s6-svstat"}';" \
+      --replace-fail "CORE_LINK = '/usr/local/bin/rw-core';" "CORE_LINK = '${lib.getExe xray}';"
   '';
 
   installPhase = ''
@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
     mkdir -p $out/{share/remnawave-node,bin}
     cp -r dist libs node_modules package.json $out/share/remnawave-node/
 
-    makeWrapper ${nodejs_24}/bin/node $out/bin/remnawave-node \
+    makeWrapper ${lib.getExe nodejs_24} $out/bin/remnawave-node \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [libnftnl libmnl]}" \
       --add-flags "--max-http-header-size=65536" \
       --add-flags "$out/share/remnawave-node/dist/main.js"

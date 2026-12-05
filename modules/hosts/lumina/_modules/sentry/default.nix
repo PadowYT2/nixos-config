@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   services.caddy.virtualHosts = {
     "sentry.proxied.host".extraConfig = ''
       reverse_proxy http://127.0.0.1:9000
@@ -16,8 +20,8 @@
       Type = "oneshot";
       RemainAfterExit = true;
       WorkingDirectory = "/opt/sentry";
-      ExecStart = "${pkgs.docker}/bin/docker compose up --detach";
-      ExecStop = "${pkgs.docker}/bin/docker compose down";
+      ExecStart = "${lib.getExe pkgs.docker} compose up --detach";
+      ExecStop = "${lib.getExe pkgs.docker} compose down";
       TimeoutStartSec = "1200";
       TimeoutStopSec = "300";
     };

@@ -56,7 +56,7 @@ in
       cp -r dist node_modules package.json $out/share/remnawave-subscription-page/
       cp -r ${frontend} $out/share/remnawave-subscription-page/frontend
 
-      makeWrapper ${nodejs_24}/bin/node $out/bin/remnawave-subscription-page \
+      makeWrapper ${lib.getExe nodejs_24} $out/bin/remnawave-subscription-page \
         --add-flags "$out/share/remnawave-subscription-page/dist/main.js"
 
       runHook postInstall

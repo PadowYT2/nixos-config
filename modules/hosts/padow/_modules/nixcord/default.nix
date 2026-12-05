@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [inputs.nixcord.nixosModules.nixcord];
 
   programs.nixcord = {
@@ -198,6 +202,34 @@
           DraftNavigator.enable = false;
         };
       };
+    };
+
+    userPlugins = {
+      ShowPing = pkgs.fetchFromGitHub {
+        owner = "Benjas333";
+        repo = "showPing";
+        rev = "05c10ce468b68a668749a5b09f9ddbaa47679bb6";
+        hash = "sha256-FcS1W1Mo9ic89baSJ0kRmhl4UVe5WWR+69KLhg9AQSE=";
+      };
+
+      SoundBoardLogger = pkgs.applyPatches {
+        src = pkgs.fetchFromGitHub {
+          owner = "ImpishMoxxie";
+          repo = "SoundBoardLogger";
+          rev = "a542f6b56502fc2505173ad10ab1048b46749a94";
+          hash = "sha256-Xddpp0UvEmHKl3opJzgDlaBVREZxpSzcrZJZn880MRo=";
+        };
+
+        postPatch = ''
+          substituteInPlace components/*.tsx \
+            --replace-fail '@plugins/SoundBoardLogger/' '../'
+        '';
+      };
+    };
+
+    extraConfig.plugins = {
+      ShowPing.enable = true;
+      SoundBoardLogger.enable = true;
     };
   };
 }
