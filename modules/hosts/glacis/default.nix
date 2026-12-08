@@ -49,7 +49,7 @@
 
             disko.devices = {
               disk.main = {
-                device = "/dev/disk/by-path/virtio-pci-0000:00:07.0";
+                device = "/dev/disk/by-path/virtio-pci-0000:00:0a.0";
                 type = "disk";
                 content = {
                   type = "gpt";
