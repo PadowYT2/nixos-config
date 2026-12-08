@@ -27,8 +27,8 @@
         RestrictAddressFamilies = ["AF_UNIX" "AF_INET" "AF_INET6"];
 
         Environment = [
-          "CHEBURCHECK_TARGETS=orion.proxied.host"
-          "CHEBURCHECK_LOG_HOSTS=root@orion.proxied.host"
+          "CHEBURCHECK_TARGETS=glacis.proxied.host,orion.proxied.host"
+          "CHEBURCHECK_LOG_HOSTS=root@glacis.proxied.host,root@orion.proxied.host"
         ];
       };
     };
