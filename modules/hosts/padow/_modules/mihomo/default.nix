@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   boot.kernel.sysctl = {
     "net.ipv4.conf.mihomo.rp_filter" = 2;
   };
@@ -7,6 +11,8 @@
     trustedInterfaces = ["mihomo"];
     checkReversePath = "loose";
   };
+
+  systemd.services.mihomo.wantedBy = lib.mkForce [];
 
   services.mihomo = {
     enable = true;
