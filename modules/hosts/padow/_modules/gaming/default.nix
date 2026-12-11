@@ -3,8 +3,10 @@
   pkgs,
   ...
 }: {
-  nixpkgs.overlays = [inputs.millennium.overlays.default];
-  imports = [inputs.flatpaks.nixosModules.default];
+  imports = [
+    inputs.millennium.nixosModules.default
+    inputs.flatpaks.nixosModules.default
+  ];
 
   fileSystems = {
     "/media/storage/hot" = {
@@ -48,7 +50,6 @@
     gamemode.enable = true;
     steam = {
       enable = true;
-      package = pkgs.millennium-steam;
       extraPackages = with pkgs; [gamemode];
       extraCompatPackages = with pkgs; [
         (proton-ge-bin.overrideAttrs (_: prevAttrs: {steamDisplayName = prevAttrs.version;}))

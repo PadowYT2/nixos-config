@@ -64,7 +64,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    millennium = {
+      url = "github:re1n0/nixos-millennium";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     flatpaks.url = "github:in-a-dil-emma/declarative-flatpak";
 
