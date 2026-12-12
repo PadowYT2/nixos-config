@@ -277,21 +277,6 @@
         "type": "github"
       }
     },
-    "flatpaks": {
-      "locked": {
-        "lastModified": 1796309748,
-        "narHash": "sha256-4cEZK2mX5WzeX9Qes2Tu1DoWAVIxY9WUqK6RN8s/4T8=",
-        "owner": "in-a-dil-emma",
-        "repo": "declarative-flatpak",
-        "rev": "1fa94efc5746fe3927dc61ef4161398c2912d206",
-        "type": "github"
-      },
-      "original": {
-        "owner": "in-a-dil-emma",
-        "repo": "declarative-flatpak",
-        "type": "github"
-      }
-    },
     "haskell-flake": {
       "locked": {
         "lastModified": 1776367004,
@@ -644,6 +629,26 @@
         "type": "github"
       }
     },
+    "prismnix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796844886,
+        "narHash": "sha256-S3+jIBtXUbOpahD+R39Vn78pMmEOf+V1MPh2/3R1Ilk=",
+        "ref": "refs/heads/main",
+        "rev": "d37f5942b2afe46587e869a25e311ade8f00d40b",
+        "revCount": 66,
+        "type": "git",
+        "url": "https://codeberg.org/OliMoli/prismix.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/OliMoli/prismix.git"
+      }
+    },
     "pterodactyl": {
       "inputs": {
         "flake-utils": "flake-utils_5",
@@ -694,7 +699,6 @@
         "arion": "arion",
         "disko": "disko",
         "flake-parts": "flake-parts_2",
-        "flatpaks": "flatpaks",
         "home-manager": "home-manager",
         "hyprkony": "hyprkony",
         "import-tree": "import-tree",
@@ -707,6 +711,7 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-stalwart": "nixpkgs-stalwart",
         "nixpkgs-sure": "nixpkgs-sure",
+        "prismnix": "prismnix",
         "pterodactyl": "pterodactyl",
         "ragenix": "ragenix",
         "spicetify": "spicetify",

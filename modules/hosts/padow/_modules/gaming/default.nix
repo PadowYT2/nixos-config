@@ -3,10 +3,7 @@
   pkgs,
   ...
 }: {
-  imports = [
-    inputs.millennium.nixosModules.default
-    inputs.flatpaks.nixosModules.default
-  ];
+  imports = [inputs.millennium.nixosModules.default];
 
   fileSystems = {
     "/media/storage/hot" = {
@@ -55,12 +52,5 @@
         (proton-ge-bin.overrideAttrs (_: prevAttrs: {steamDisplayName = prevAttrs.version;}))
       ];
     };
-  };
-
-  services.flatpak = {
-    enable = true;
-    runWithoutGui = true;
-    remotes.flathub = "https://dl.flathub.org/repo/flathub.flatpakrepo";
-    packages = ["flathub:app/ch.tlaun.TL//stable"];
   };
 }

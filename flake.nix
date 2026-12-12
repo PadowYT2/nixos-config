@@ -69,7 +69,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    flatpaks.url = "github:in-a-dil-emma/declarative-flatpak";
+    prismnix = {
+      url = "git+https://codeberg.org/OliMoli/prismix.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nixcord = {
       url = "github:4evy/nixcord";
