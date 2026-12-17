@@ -91,6 +91,11 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
+
+    wl-mouse = {
+      url = "git+https://heliopolis.live/creations/wl-mouse.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:

@@ -715,6 +715,7 @@
         "pterodactyl": "pterodactyl",
         "ragenix": "ragenix",
         "spicetify": "spicetify",
+        "wl-mouse": "wl-mouse",
         "yt-cipher": "yt-cipher",
         "zen-browser": "zen-browser"
       }
@@ -732,6 +733,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "65e6dc6424233dc80372f78d01e284978058c139",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "wl-mouse",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1782703273,
+        "narHash": "sha256-WJPfr9EAWVIuTMyb/ilHKUYlg/RNa0xrNiWR+p1iHUg=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "5106a604b3d67cffe8eb51a8bd9f04e607f0d31d",
         "type": "github"
       },
       "original": {
@@ -930,6 +952,27 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "type": "github"
+      }
+    },
+    "wl-mouse": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1791331389,
+        "narHash": "sha256-PqnXoWmnqx/T7H1hGnnRu9JQ3pZFWWGmcSZ7W/iTRuM=",
+        "ref": "refs/heads/main",
+        "rev": "8b3a0c510459331a1e7ef36b2b442beda353b9de",
+        "revCount": 24,
+        "type": "git",
+        "url": "https://heliopolis.live/creations/wl-mouse.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://heliopolis.live/creations/wl-mouse.git"
       }
     },
     "yt-cipher": {

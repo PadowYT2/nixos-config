@@ -165,7 +165,18 @@
             };
           };
 
-          services.printing.enable = true;
+          services = {
+            printing.enable = true;
+            udev.packages = [
+              (pkgs.writeTextFile {
+                name = "wlmouse-udev-rules";
+                text = ''
+                  SUBSYSTEM=="hidraw", ATTRS{idVendor}=="36a7", TAG+="uaccess"
+                '';
+                destination = "/etc/udev/rules.d/70-wlmouse.rules";
+              })
+            ];
+          };
 
           programs = {
             nh.flake = "/home/padow/nixos-config";
@@ -239,6 +250,7 @@
               devenv
               bun
               nodejs_24
+              (inputs.wl-mouse.packages.${pkgs.stdenv.hostPlatform.system}.default)
             ];
 
             sessionVariables.RULES = "/home/padow/nixos-config/modules/_secrets.nix";

@@ -1,4 +1,5 @@
 {
+  inputs,
   lib,
   pkgs,
   ...
@@ -65,7 +66,7 @@
               "org/gnome/desktop/notifications".show-banners = false;
               "org/gnome/desktop/peripherals/mouse" = {
                 accel-profile = "flat";
-                speed = 0.2;
+                speed = -0.2;
               };
               "org/gnome/desktop/input-sources".xkb-options = ["grp:lalt_lshift_toggle" "lv3:ralt_switch"];
               "org/gnome/desktop/wm/preferences".button-layout = ":minimize,maximize,close";
@@ -137,6 +138,7 @@
                 disable-user-extensions = false;
                 enabled-extensions = with pkgs.gnomeExtensions; [
                   appindicator.extensionUuid
+                  argos.extensionUuid
                   blur-my-shell.extensionUuid
                   medialine.extensionUuid
                   valent.extensionUuid
@@ -167,6 +169,7 @@
         noDisplay = true;
       })
       gnomeExtensions.appindicator
+      (callPackage (inputs.self.outPath + "/packages/argos") {})
       gnomeExtensions.blur-my-shell
       gnomeExtensions.medialine
       gnomeExtensions.valent
