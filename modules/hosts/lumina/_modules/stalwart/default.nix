@@ -5,8 +5,23 @@
   lib,
   ...
 }: let
-  # TODO: remove once merged
-  stalwart = import "${inputs.nixpkgs-stalwart}/nixos/modules/services/mail/stalwart";
+  # TODO: nixos/nixpkgs#552103
+  patchPkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
+  patchedNixpkgs = (inputs.patcher.lib.forPkgs patchPkgs).tree {
+    src = inputs.nixpkgs;
+    patches = [
+      (patchPkgs.fetchpatch {
+        url = "https://github.com/NixOS/nixpkgs/pull/552103.diff";
+        hash = "sha256-p3S035vcDYUY1PG1co24SzWgI6BAEGCik/h272Gem5Y=";
+        includes = [
+          "nixos/modules/services/mail/stalwart/default.nix"
+          "nixos/modules/services/mail/stalwart/provision.nix"
+          "nixos/modules/services/mail/stalwart/provision-check-sort.lua"
+          "nixos/modules/services/mail/stalwart/stalwart.md"
+        ];
+      })
+    ];
+  };
 
   domains = [
     "proxied.host"
@@ -24,11 +39,10 @@
     inherit name protocol bind implicitTls;
   };
 in {
-  # TODO: remove once merged wtv this mess is
   disabledModules = ["services/mail/stalwart.nix"];
   imports = [
-    (lib.mirrorFunctionArgs stalwart (args: (stalwart args) // {meta = {};}))
-    "${inputs.nixpkgs-stalwart}/nixos/modules/services/mail/stalwart/provision.nix"
+    "${patchedNixpkgs}/nixos/modules/services/mail/stalwart"
+    "${patchedNixpkgs}/nixos/modules/services/mail/stalwart/provision.nix"
   ];
 
   services.caddy.virtualHosts =

@@ -1,0 +1,123 @@
+--- a/nixos/modules/services/web-servers/caddy/default.nix
++++ b/nixos/modules/services/web-servers/caddy/default.nix
+@@ -1,5 +1,6 @@
+ {
+   config,
++  inputs,
+   options,
+   lib,
+   pkgs,
+@@ -9,7 +10,7 @@
+ with lib;
+ 
+ let
+-  cfg = config.services.caddy;
++  cfg = config.services.frankenphp;
+ 
+   certs = config.security.acme.certs;
+   virtualHosts = attrValues cfg.virtualHosts;
+@@ -64,25 +65,25 @@
+         if pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform then Caddyfile-formatted else Caddyfile
+       }/Caddyfile";
+ 
+-  etcConfigFile = "caddy/caddy_config";
++  etcConfigFile = "frankenphp/frankenphp_config";
+ 
+   configPath = "/etc/${etcConfigFile}";
+ 
+-  mkCertOwnershipAssertion = import ../../../security/acme/mk-cert-ownership-assertion.nix lib;
++  mkCertOwnershipAssertion = import "${inputs.nixpkgs}/nixos/modules/security/acme/mk-cert-ownership-assertion.nix" lib;
+ in
+ {
+   imports = [
+     (mkRemovedOptionModule [
+       "services"
+-      "caddy"
++      "frankenphp"
+       "agree"
+     ] "this option is no longer necessary for Caddy 2")
+-    (mkRenamedOptionModule [ "services" "caddy" "ca" ] [ "services" "caddy" "acmeCA" ])
+-    (mkRenamedOptionModule [ "services" "caddy" "config" ] [ "services" "caddy" "extraConfig" ])
++    (mkRenamedOptionModule [ "services" "frankenphp" "ca" ] [ "services" "frankenphp" "acmeCA" ])
++    (mkRenamedOptionModule [ "services" "frankenphp" "config" ] [ "services" "frankenphp" "extraConfig" ])
+   ];
+ 
+   # interface
+-  options.services.caddy = {
++  options.services.frankenphp = {
+     enable = mkEnableOption "Caddy web server";
+ 
+     user = mkOption {
+@@ -113,7 +114,7 @@
+       '';
+     };
+ 
+-    package = mkPackageOption pkgs "caddy" { };
++    package = mkPackageOption pkgs "frankenphp" { };
+ 
+     dataDir = mkOption {
+       type = types.path;
+@@ -257,7 +258,7 @@
+     };
+ 
+     virtualHosts = mkOption {
+-      type = with types; attrsOf (submodule (import ./vhost-options.nix { inherit cfg; }));
++      type = with types; attrsOf (submodule (import "${inputs.nixpkgs}/nixos/modules/services/web-servers/caddy/vhost-options.nix" { inherit cfg; }));
+       default = { };
+       example = literalExpression ''
+         {
+@@ -415,7 +416,7 @@
+     assertions = [
+       {
+         assertion = cfg.configFile == configFile -> cfg.adapter == "caddyfile" || cfg.adapter == null;
+-        message = "To specify an adapter other than 'caddyfile' please provide your own configuration via `services.caddy.configFile`";
++        message = "To specify an adapter other than 'caddyfile' please provide your own configuration via `services.frankenphp.configFile`";
+       }
+     ]
+     ++ map (
+@@ -423,23 +424,23 @@
+       mkCertOwnershipAssertion {
+         cert = certs.${name};
+         groups = config.users.groups;
+-        services = [ config.systemd.services.caddy ];
++        services = [ config.systemd.services.frankenphp ];
+       }
+     ) vhostCertNames;
+ 
+-    services.caddy.globalConfig = ''
++    services.frankenphp.globalConfig = ''
+       ${optionalString (cfg.email != null) "email ${cfg.email}"}
+       ${optionalString (cfg.acmeCA != null) "acme_ca ${cfg.acmeCA}"}
+       ${optionalString (
+         !elem cfg.httpPort [
+           null
+-          options.services.caddy.httpPort.default
++          options.services.frankenphp.httpPort.default
+         ]
+       ) "http_port ${toString cfg.httpPort}"}
+       ${optionalString (
+         !elem cfg.httpsPort [
+           null
+-          options.services.caddy.httpsPort.default
++          options.services.frankenphp.httpsPort.default
+         ]
+       ) "https_port ${toString cfg.httpsPort}"}
+       log {
+@@ -452,7 +453,7 @@
+     boot.kernel.sysctl."net.core.wmem_max" = mkDefault 7500000;
+ 
+     systemd.packages = [ cfg.package ];
+-    systemd.services.caddy = {
++    systemd.services.frankenphp = {
+       wants = map (certName: "acme-${certName}.service") vhostCertNames;
+       after = map (certName: "acme-${certName}.service") vhostCertNames;
+ 
+@@ -516,7 +517,7 @@
+           certName:
+           nameValuePair certName {
+             group = mkDefault cfg.group;
+-            reloadServices = [ "caddy.service" ];
++            reloadServices = [ "frankenphp.service" ];
+           }
+         ) vhostCertNames;
+       in
