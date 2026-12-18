@@ -13,30 +13,7 @@
     };
   };
 
-  systemd.mounts = [
-    {
-      what = "/home/padow/.local/share/Steam/steamapps/compatdata_hot";
-      where = "/media/storage/hot/SteamLibrary/steamapps/compatdata";
-      type = "none";
-      options = "bind";
-      after = ["media-storage-hot.mount"];
-      wantedBy = ["multi-user.target"];
-    }
-  ];
-
-  systemd.tmpfiles.rules = [
-    "d /home/padow/.steam 0755 padow users -"
-    "d /home/padow/.steam/steam 0755 padow users -"
-    "d /home/padow/.steam/steam/steamapps 0755 padow users -"
-    "d /home/padow/.steam/steam/steamapps/compatdata_hot 0755 padow users -"
-  ];
-
   environment.systemPackages = with pkgs; [
-    wineWow64Packages.stableFull
-    winetricks
-    (bottles.override {removeWarningPopup = true;})
-    lunar-client
-    (tetrio-desktop.override {withTetrioPlus = true;})
     (pkgs.writeShellScriptBin "truckersmp-cli" ''
       exec ${lib.getExe pkgs.steam-run} ${lib.getExe (pkgs.callPackage (inputs.self.outPath + "/packages/truckersmp-cli") {})} "$@"
     '')

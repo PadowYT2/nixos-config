@@ -250,6 +250,11 @@
               devenv
               bun
               nodejs_24
+              wineWow64Packages.stableFull
+              winetricks
+              (bottles.override {removeWarningPopup = true;})
+              lunar-client
+              (tetrio-desktop.override {withTetrioPlus = true;})
             ];
 
             sessionVariables.RULES = "/home/padow/nixos-config/modules/_secrets.nix";
