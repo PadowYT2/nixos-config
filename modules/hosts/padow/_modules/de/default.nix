@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   pkgs,
   ...
@@ -138,7 +137,6 @@
                 disable-user-extensions = false;
                 enabled-extensions = with pkgs.gnomeExtensions; [
                   appindicator.extensionUuid
-                  argos.extensionUuid
                   blur-my-shell.extensionUuid
                   medialine.extensionUuid
                   valent.extensionUuid
@@ -169,7 +167,6 @@
         noDisplay = true;
       })
       gnomeExtensions.appindicator
-      (callPackage (inputs.self.outPath + "/packages/argos") {})
       gnomeExtensions.blur-my-shell
       gnomeExtensions.medialine
       gnomeExtensions.valent

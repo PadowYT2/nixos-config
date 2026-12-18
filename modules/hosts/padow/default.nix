@@ -250,7 +250,6 @@
               devenv
               bun
               nodejs_24
-              (inputs.wl-mouse.packages.${pkgs.stdenv.hostPlatform.system}.default)
             ];
 
             sessionVariables.RULES = "/home/padow/nixos-config/modules/_secrets.nix";
