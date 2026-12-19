@@ -98,7 +98,7 @@ done
 
 for host in $LOG_HOSTS; do
   echo "auditing $host" >&2
-  remote_cmd="journalctl -u remnawave-node-supervisor --since '-10min' --no-pager -o cat | grep -Ei 'accepted (tcp|udp):[^ ]*(\.ru|yandex|vk\.|userapi|mail\.ru|alfabank|sber|ozon|wildberries|tbank|tinkoff|vtb|network-lc|p-on|sendsay)' || true"
+  remote_cmd="journalctl -u remnawave-node-supervisor --since '-10min' --no-pager -o cat | grep -Ei 'accepted (tcp|udp)[^ ]*(\.ru:|(^|[^[:alnum:]])(yandex|yastatic|ya-content|vk|userapi|alfabank|sberbank|sber|ozon|wildberries|tbank|tinkoff|vtb|network-lc|p-on|sendsay|rutor|rublacklist|jivo|carrotquest|2gis|avito|rutube|dzen|kinopoisk|megafon|mts|beeline|tele2|yota)([^[:alnum:]]|$))' || true"
   if ! output=$(ssh -o BatchMode=yes -o ConnectTimeout=8 \
     -o StrictHostKeyChecking=accept-new \
     -o UserKnownHostsFile="$STATE_DIR/known_hosts" \
