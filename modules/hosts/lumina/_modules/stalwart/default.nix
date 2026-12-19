@@ -23,6 +23,8 @@
     ];
   };
 
+  stalwart = import "${patchedNixpkgs}/nixos/modules/services/mail/stalwart";
+
   domains = [
     "proxied.host"
     "padow.dev"
@@ -41,7 +43,7 @@
 in {
   disabledModules = ["services/mail/stalwart.nix"];
   imports = [
-    "${patchedNixpkgs}/nixos/modules/services/mail/stalwart"
+    (lib.mirrorFunctionArgs stalwart (args: (stalwart args) // {meta = {};}))
     "${patchedNixpkgs}/nixos/modules/services/mail/stalwart/provision.nix"
   ];
 
