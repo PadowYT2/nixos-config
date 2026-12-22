@@ -5,6 +5,24 @@
 }: {
   imports = [inputs.millennium.nixosModules.default];
 
+  boot.kernelModules = ["ntsync"];
+
+  services.scx-loader = {
+    enable = true;
+    config.default_sched = "scx_lavd";
+  };
+
+  systemd.mounts = [
+    {
+      what = "/home/padow/.local/share/Steam/steamapps/compatdata_hot";
+      where = "/media/storage/hot/SteamLibrary/steamapps/compatdata";
+      type = "none";
+      options = "bind";
+      after = ["media-storage-hot.mount"];
+      wantedBy = ["multi-user.target"];
+    }
+  ];
+
   fileSystems = {
     "/media/storage/hot" = {
       device = "/dev/disk/by-partlabel/storage-hot";
@@ -25,9 +43,7 @@
     steam = {
       enable = true;
       extraPackages = with pkgs; [gamemode];
-      extraCompatPackages = with pkgs; [
-        (proton-ge-bin.overrideAttrs (_: prevAttrs: {steamDisplayName = prevAttrs.version;}))
-      ];
+      extraCompatPackages = with pkgs; [proton-cachyos-bin];
     };
   };
 }
