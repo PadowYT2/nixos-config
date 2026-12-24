@@ -94,7 +94,7 @@
     services = {
       coolify.service = {
         user = "9999:9999";
-        image = "ghcr.io/coollabsio/coolify:4.7.10";
+        image = "ghcr.io/coollabsio/coolify:4.7.13";
         restart = "unless-stopped";
 
         environment = {
