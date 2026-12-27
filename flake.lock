@@ -1053,11 +1053,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1791331389,
-        "narHash": "sha256-PqnXoWmnqx/T7H1hGnnRu9JQ3pZFWWGmcSZ7W/iTRuM=",
+        "lastModified": 1797536755,
+        "narHash": "sha256-LzZRNsS9hxOJhreqQAMwYQcji7EV3pnpjzT4iBkjze8=",
         "ref": "refs/heads/main",
-        "rev": "8b3a0c510459331a1e7ef36b2b442beda353b9de",
-        "revCount": 24,
+        "rev": "946cc06f43859a39ad2c3a40cf3b065638c9c52c",
+        "revCount": 70,
         "type": "git",
         "url": "https://heliopolis.live/creations/wl-mouse.git"
       },

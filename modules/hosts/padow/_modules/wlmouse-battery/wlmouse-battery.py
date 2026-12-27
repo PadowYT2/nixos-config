@@ -1,11 +1,13 @@
-import glob
 import json
 import os
 import select
 import struct
 import subprocess
+import sys
+import threading
 import time
 
+WL_MOUSE = os.environ.get("WL_MOUSE_BIN", "wl-mouse")
 DESC = bytes(
     [
         0x05,
@@ -79,92 +81,149 @@ DESC = bytes(
         0xC0,
     ]
 )
+stop = threading.Event()
+level = None
+watch_proc = None
 
 
-def read_level():
+def run_json(*args):
     try:
         result = subprocess.run(
-            ["/run/current-system/sw/bin/wl-mouse", "-j", "info"],
+            [WL_MOUSE, *args],
             capture_output=True,
             text=True,
             timeout=5,
             check=False,
         )
-        if result.returncode != 0:
-            return None
-        data = json.loads(result.stdout)
-        if not isinstance(data, dict):
-            return None
-        raw = data.get("battery_percent")
-        if raw is None:
-            return None
-        return max(0, min(100, int(raw))), bool(data.get("charging"))
-    except (OSError, subprocess.SubprocessError, TypeError, ValueError):
+        return json.loads(result.stdout) if result.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError, ValueError):
         return None
 
 
-def send(fd, value):
-    data = bytes([0x02, value[0], value[1]])
-    written = os.write(fd, struct.pack("<IH", 12, len(data)) + data)
-    if written != 9:
-        raise RuntimeError(f"short UHID_INPUT2 write: {written}")
+def battery(data):
+    if not isinstance(data, dict):
+        return None
+    percent, charging = data.get("battery_percent"), data.get("charging")
+    if type(percent) is int and type(charging) is bool:
+        return percent, charging
+
+
+def watch():
+    global level, watch_proc
+    while not stop.is_set():
+        try:
+            with subprocess.Popen(
+                [WL_MOUSE, "-j", "watch"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
+            ) as watch_proc:
+                if watch_proc.stdout is not None:
+                    for line in watch_proc.stdout:
+                        event = json.loads(line)
+                        if event.get("event") == "battery":
+                            level = (event["percent"], event["charging"])
+        except (OSError, subprocess.SubprocessError, ValueError):
+            pass
+        watch_proc = None
+        stop.wait(5)
+
+
+def poll(device):
+    global level
+    while not stop.wait(5):
+        data = run_json("-j", "info")
+        if isinstance(data, dict) and data.get("connection") != device.get("connection"):
+            stop.set()
+            return
+        if (value := battery(data)) is not None:
+            level = value
+
+
+def write_event(fd, data):
+    written = os.write(fd, data)
+    if written != len(data):
+        raise RuntimeError(f"short UHID write: {written}/{len(data)}")
+
+
+def create_uhid(device):
+    fd = os.open("/dev/uhid", os.O_RDWR | os.O_CLOEXEC)
+    try:
+        write_event(
+            fd,
+            struct.pack(
+                "<I128s64s64sHHIIII",
+                11,
+                device["name"].encode()[:127],
+                b"",
+                b"",
+                len(DESC),
+                3,
+                device["vid"],
+                device["pid"],
+                0,
+                0,
+            )
+            + DESC
+            + b"\x00" * (4096 - len(DESC)),
+        )
+    except Exception:
+        os.close(fd)
+        raise
+    return fd
+
+
+def send_level(fd, value):
+    write_event(fd, struct.pack("<IH", 12, 3) + bytes([0x02, *value]))
 
 
 def reply(fd, event, value):
     report, number = struct.unpack_from("<IB", event, 4)
     if value is None:
-        os.write(fd, struct.pack("<IIHH", 10, report, 5, 0))
-        return
-    if number:
-        data = bytes([number, value[0], value[1]])
+        write_event(fd, struct.pack("<IIHH", 10, report, 5, 0))
     else:
-        data = bytes([value[0], value[1]])
-    os.write(fd, struct.pack("<IIHH", 10, report, 0, len(data)) + data)
+        data = bytes([number, *value]) if number else bytes(value)
+        write_event(fd, struct.pack("<IIHH", 10, report, 0, len(data)) + data)
 
 
-fd = os.open("/dev/uhid", os.O_RDWR | os.O_CLOEXEC)
-hdr = struct.pack(
-    "<I128s64s64sHHIIII",
-    11,
-    b"WLMOUSE Sword X\x00",
-    b"",
-    b"",
-    len(DESC),
-    3,
-    0x36A7,
-    0xA878,
-    0,
-    0,
+while True:
+    devices = run_json("-j", "list")
+    if devices:
+        device = next(
+            (device for device in devices if device.get("connection") == "wired"),
+            devices[0],
+        )
+        break
+    time.sleep(2)
+print(
+    f"Using {device['name']} (VID:{device['vid']:#06x} PID:{device['pid']:#06x})",
+    file=sys.stderr,
 )
-written = os.write(fd, hdr + DESC + b"\x00" * (4096 - len(DESC)))
-if written != len(hdr) + 4096:
-    raise RuntimeError(f"short UHID_CREATE2 write: {written}")
+level = battery(run_json("-j", "info"))
+fd = create_uhid(device)
+threading.Thread(target=watch, daemon=True).start()
+threading.Thread(target=poll, args=(device,), daemon=True).start()
 
-level = None
-due = 0.0
+started = False
+sent = None
 try:
-    while True:
-        if glob.glob("/sys/class/power_supply/hid-*") and time.monotonic() >= due:
-            value = read_level()
-            if value is not None and value != level:
-                send(fd, value)
-                level = value
-            due = time.monotonic() + 1
-
-        if not select.select([fd], [], [], max(0.0, min(0.2, due - time.monotonic())))[
-            0
-        ]:
+    while not stop.is_set():
+        if started and level is not None and level != sent:
+            send_level(fd, level)
+            sent = level
+        readable, _, _ = select.select([fd], [], [], 1)
+        if fd not in readable:
             continue
-
         event = os.read(fd, 4380)
         if len(event) < 4:
             continue
-
-        if struct.unpack_from("<I", event, 0)[0] == 9:
-            if level is None:
-                level = read_level()
+        kind = struct.unpack_from("<I", event, 0)[0]
+        if kind == 3:
+            started = True
+        elif kind == 9 and len(event) >= 8:
             reply(fd, event, level)
-except KeyboardInterrupt:
-    pass
 finally:
+    stop.set()
+    if watch_proc is not None and watch_proc.poll() is None:
+        watch_proc.terminate()
     os.close(fd)
