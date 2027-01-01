@@ -18,12 +18,52 @@
     allowedTCPPortRanges = [
       {
         from = 26000;
+        to = 26006;
+      }
+      {
+        from = 26008;
+        to = 26016;
+      }
+      {
+        from = 26018;
+        to = 26028;
+      }
+      {
+        from = 26030;
+        to = 26052;
+      }
+      {
+        from = 26054;
+        to = 26055;
+      }
+      {
+        from = 26057;
         to = 26100;
       }
     ];
     allowedUDPPortRanges = [
       {
         from = 26000;
+        to = 26006;
+      }
+      {
+        from = 26008;
+        to = 26016;
+      }
+      {
+        from = 26018;
+        to = 26028;
+      }
+      {
+        from = 26030;
+        to = 26052;
+      }
+      {
+        from = 26054;
+        to = 26055;
+      }
+      {
+        from = 26057;
         to = 26100;
       }
     ];

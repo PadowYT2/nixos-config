@@ -178,6 +178,12 @@
                     to = 26035;
                   }
                 ];
+                extraInputRules = ''
+                  ip saddr 162.141.92.187 tcp dport { 26007, 26017, 26029, 26053, 26056 } accept
+                  ip6 saddr 2a12:bec4:1821:491::a tcp dport { 26007, 26017, 26029, 26053, 26056 } accept
+                  ip saddr 162.141.92.187 udp dport { 26007, 26017, 26029, 26053, 26056 } accept
+                  ip6 saddr 2a12:bec4:1821:491::a udp dport { 26007, 26017, 26029, 26053, 26056 } accept
+                '';
               };
             };
 
