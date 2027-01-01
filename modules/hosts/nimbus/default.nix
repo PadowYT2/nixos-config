@@ -136,12 +136,14 @@
               streamConfig = ''
                 server {
                   listen 25565;
+                  listen [::]:25565;
                   proxy_pass lumina.proxied.host:26053;
                   proxy_protocol on;
                 }
 
                 server {
                   listen 25565 udp reuseport;
+                  listen [::]:25565 udp reuseport;
                   proxy_pass lumina.proxied.host:26007;
                   proxy_timeout 60s;
                 }
