@@ -124,8 +124,12 @@
                   }
 
                   handle {
-                    reverse_proxy http://lumina.proxied.host:26056
+                    reverse_proxy http://lumina.proxied.host:26029
                   }
+                '';
+
+                "auth.sof10.ru".extraConfig = ''
+                  reverse_proxy http://lumina.proxied.host:26056
                 '';
               };
             };
