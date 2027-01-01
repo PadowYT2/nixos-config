@@ -439,11 +439,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798555610,
-        "narHash": "sha256-kjEljqLp06djqJkeUnaNMht07YGgapi31zpJIxI8xEo=",
+        "lastModified": 1798556486,
+        "narHash": "sha256-aV2SRXkigWjQDDypbb+mX0ROOIqjn8ZeOKY5PCoj0BY=",
         "owner": "konyogony",
         "repo": "KonyTools",
-        "rev": "79118d961c2f2f9d02cce00aa8b0494ea2f4c500",
+        "rev": "1d1c6c95a189c2059f6b5936991e9edc6a2966c9",
         "type": "github"
       },
       "original": {
