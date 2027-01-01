@@ -18,6 +18,7 @@
         vesper
         orion
         glacis
+        nimbus
       ];
     };
 

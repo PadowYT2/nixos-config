@@ -15,6 +15,7 @@ let
     vesper = [vesper padow];
     orion = [orion padow];
     glacis = [glacis padow];
+    nimbus = [nimbus padow];
 
     # magmamc infra
     magma = [magma padow];
